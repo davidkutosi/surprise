@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloxverse - Imagine, Build, Play</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <div class="logo-cube">
+          <span class="cube-face top"></span>
+          <span class="cube-face front"></span>
+          <span class="cube-face right"></span>
+        </div>
+      </div>
+      <span class="logo-text">Bloxverse</span>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">Games</a>
+      <a href="#" class="nav-link">Avatar</a>
+      <a href="#" class="nav-link">Store</a>
+      <a href="#" class="nav-link">Create</a>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search experiences..." id="searchInput" oninput="handleSearch()" />
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <button class="nav-btn icon-btn" title="Robux">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      <span>2,450</span>
+    </button>
+    <button class="nav-btn icon-btn" title="Notifications">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+      </svg>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="avatar-btn" onclick="toggleProfile()">
+      <div class="user-avatar">
+        <img src="https://tr.rbxcdn.com/53eb9b17fe1432a809c73a13889b5006/150/150/AvatarHeadshot/Png" alt="Avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="avatar-fallback" style="display:none">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+      <span class="username">PlayerOne</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <div class="profile-header">
+    <div class="profile-avatar-lg">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+    <div>
+      <p class="profile-name">PlayerOne</p>
+      <p class="profile-level">Level 42 · 2,450 Robux</p>
+    </div>
+  </div>
+  <hr/>
+  <a href="#" class="dropdown-item">Profile</a>
+  <a href="#" class="dropdown-item">Friends</a>
+  <a href="#" class="dropdown-item">Messages</a>
+  <a href="#" class="dropdown-item">Settings</a>
+  <hr/>
+  <a href="#" class="dropdown-item logout">Sign Out</a>
+</div>
+
+<!-- ===== HERO BANNER ===== -->
+<section class="hero-banner">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="--hero-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%)">
+      <div class="hero-content">
+        <span class="hero-badge">FEATURED</span>
+        <h1>Dragon Kingdom Online</h1>
+        <p>Forge your destiny in a vast medieval world. Battle dragons, build empires, and conquer the realm!</p>
+        <div class="hero-stats">
+          <span><strong>2.4M</strong> playing now</span>
+          <span><strong>98%</strong> liked</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn btn-play" onclick="openGame(0)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play Now
+          </button>
+          <button class="btn btn-secondary" onclick="openGame(0)">View Details</button>
+        </div>
+      </div>
+      <div class="hero-art hero-art-1">
+        <div class="art-castle">
+          <div class="castle-tower left"></div>
+          <div class="castle-body"></div>
+          <div class="castle-tower right"></div>
+          <div class="castle-flag"></div>
+        </div>
+        <div class="art-dragon">
+          <div class="dragon-body"></div>
+          <div class="dragon-wing left-wing"></div>
+          <div class="dragon-wing right-wing"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide" style="--hero-bg: linear-gradient(135deg, #0d2416 0%, #1a4a2e 40%, #2d7a50 100%)">
+      <div class="hero-content">
+        <span class="hero-badge" style="background:#2ecc71">NEW</span>
+        <h1>Survival Island 2</h1>
+        <p>Crash-landed on a mysterious island. Gather resources, craft tools, and survive the night!</p>
+        <div class="hero-stats">
+          <span><strong>1.8M</strong> playing now</span>
+          <span><strong>96%</strong> liked</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn btn-play" onclick="openGame(5)" style="background:#2ecc71">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play Now
+          </button>
+          <button class="btn btn-secondary" onclick="openGame(5)">View Details</button>
+        </div>
+      </div>
+      <div class="hero-art hero-art-2">
+        <div class="art-island">
+          <div class="island-base"></div>
+          <div class="island-tree"></div>
+          <div class="island-waves"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide" style="--hero-bg: linear-gradient(135deg, #2d0a0a 0%, #4a1515 40%, #8b0000 100%)">
+      <div class="hero-content">
+        <span class="hero-badge" style="background:#e74c3c">HOT</span>
+        <h1>Battle Royale Blox</h1>
+        <p>100 players drop in, one walks out. The ultimate last-player-standing challenge!</p>
+        <div class="hero-stats">
+          <span><strong>5.1M</strong> playing now</span>
+          <span><strong>94%</strong> liked</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn btn-play" onclick="openGame(2)" style="background:#e74c3c">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play Now
+          </button>
+          <button class="btn btn-secondary" onclick="openGame(2)">View Details</button>
+        </div>
+      </div>
+      <div class="hero-art hero-art-3">
+        <div class="art-parachute">
+          <div class="parachute-top"></div>
+          <div class="parachute-strings"></div>
+          <div class="parachute-player"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <button class="dot active" onclick="goToSlide(0)"></button>
+    <button class="dot" onclick="goToSlide(1)"></button>
+    <button class="dot" onclick="goToSlide(2)"></button>
+  </div>
+  <button class="hero-arrow left" onclick="changeSlide(-1)">&#8249;</button>
+  <button class="hero-arrow right" onclick="changeSlide(1)">&#8250;</button>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+  <!-- Category Tabs -->
+  <div class="category-tabs">
+    <button class="tab-btn active" onclick="filterGames('all', this)">All</button>
+    <button class="tab-btn" onclick="filterGames('popular', this)">Popular</button>
+    <button class="tab-btn" onclick="filterGames('new', this)">New</button>
+    <button class="tab-btn" onclick="filterGames('adventure', this)">Adventure</button>
+    <button class="tab-btn" onclick="filterGames('simulator', this)">Simulator</button>
+    <button class="tab-btn" onclick="filterGames('roleplay', this)">Role Play</button>
+    <button class="tab-btn" onclick="filterGames('obby', this)">Obby</button>
+    <button class="tab-btn" onclick="filterGames('fighting', this)">Fighting</button>
+    <button class="tab-btn" onclick="filterGames('tycoon', this)">Tycoon</button>
+  </div>
+
+  <!-- Search Results Banner (hidden by default) -->
+  <div class="search-banner" id="searchBanner" style="display:none">
+    <span id="searchResultsText">Search results for: ""</span>
+    <button onclick="clearSearch()">Clear</button>
+  </div>
+
+  <!-- Popular Now Section -->
+  <section class="games-section" id="popularSection">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="title-icon fire-icon">&#128293;</span>
+        Popular Now
+      </h2>
+      <a href="#" class="see-all">See All</a>
+    </div>
+    <div class="games-grid" id="popularGrid"></div>
+  </section>
+
+  <!-- New & Trending -->
+  <section class="games-section" id="newSection">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="title-icon">&#11088;</span>
+        New &amp; Trending
+      </h2>
+      <a href="#" class="see-all">See All</a>
+    </div>
+    <div class="games-grid" id="newGrid"></div>
+  </section>
+
+  <!-- All Games (shown when filtering) -->
+  <section class="games-section" id="allGamesSection" style="display:none">
+    <div class="section-header">
+      <h2 class="section-title" id="allGamesTitle">All Games</h2>
+    </div>
+    <div class="games-grid" id="allGamesGrid"></div>
+  </section>
+
+</main>
+
+<!-- ===== GAME MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="game-modal" id="gameModal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-body">
+      <div class="modal-header-row">
+        <div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-creator" id="modalCreator"></p>
+        </div>
+        <div class="modal-rating" id="modalRating"></div>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-actions">
+        <button class="btn btn-play btn-large" id="modalPlayBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Play Now
+        </button>
+        <button class="btn btn-like" id="modalLikeBtn" onclick="toggleLike(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Like
+        </button>
+        <button class="btn btn-share" onclick="shareGame()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          Share
+        </button>
+      </div>
+      <div class="modal-mini-games" id="modalMiniGames">
+        <h3>You might also like</h3>
+        <div class="mini-games-list" id="miniGamesList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="logo-icon small">
+        <div class="logo-cube small">
+          <span class="cube-face top"></span>
+          <span class="cube-face front"></span>
+          <span class="cube-face right"></span>
+        </div>
+      </div>
+      <span class="logo-text">Bloxverse</span>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Jobs</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Community</a>
+        <a href="#">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Bloxverse Corp. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
